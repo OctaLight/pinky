@@ -22,8 +22,8 @@ import (
 // phoneTasksDocs is how to set it up, in the README, and phoneTasksDocsZh
 // in its Chinese version.
 const (
-	phoneTasksDocs   = "https://github.com/DIYgod/pinky#pinky-on-the-phone"
-	phoneTasksDocsZh = "https://github.com/DIYgod/pinky/blob/main/README.zh-CN.md#pinky-on-the-phone"
+	phoneTasksDocs   = "https://github.com/OctaLight/pinky#pinky-on-the-phone"
+	phoneTasksDocsZh = "https://github.com/OctaLight/pinky/blob/main/README.zh-CN.md#pinky-on-the-phone"
 )
 
 // tasksTipState is whether the person put the card away, read from

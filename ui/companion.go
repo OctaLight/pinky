@@ -65,8 +65,8 @@ type companionState struct {
 // companionByHandDocs is how to install the companion app by hand, in the
 // README, and companionByHandDocsZh in its Chinese version.
 const (
-	companionByHandDocs   = "https://github.com/DIYgod/pinky#install-companion-by-hand"
-	companionByHandDocsZh = "https://github.com/DIYgod/pinky/blob/main/README.zh-CN.md#install-companion-by-hand"
+	companionByHandDocs   = "https://github.com/OctaLight/pinky#install-companion-by-hand"
+	companionByHandDocsZh = "https://github.com/OctaLight/pinky/blob/main/README.zh-CN.md#install-companion-by-hand"
 )
 
 // refusedOverUSB reports whether an install failed because the phone

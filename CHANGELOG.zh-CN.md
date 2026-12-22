@@ -2,6 +2,10 @@
 
 Pinky 每个版本给用户带来了哪些变化，最新的在最前面。版本号是发布当天的日期（Asia/Shanghai 时区）加上当天的序号：2026.1107.2 是 2026 年 11 月 7 日的第二个版本。还没发布的说明先放在“Unreleased”下面，由下一个版本带走。英文版见 [CHANGELOG.md](CHANGELOG.md)；发布流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
+## Unreleased
+
+- 这个分支（OctaLight/pinky）现在默认不向任何地方发送使用统计或崩溃报告，更新和下载链接也指向本仓库而不是原仓库。详见 FORK.md。
+
 ## 2026.1222.3 (2026-12-22)
 
 - iPhone 的辅助功能服务发来 Pinky 读不懂的数据时，Pinky 不会再因此退出，也不会再卡住、读不了屏幕。感谢 @pseudoyu。

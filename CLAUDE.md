@@ -8,7 +8,7 @@ Read [docs/WORKING.md](docs/WORKING.md) before you change anything: who owns whi
 
 The README comes in English, [README.md](README.md), and in Simplified Chinese, [README.zh-CN.md](README.zh-CN.md), which follows it section by section (building from source is only summed up there). Change both in the same commit. Write the Chinese with the app's own names for menus and buttons (`cmd/pinky/locales/zh-Hans.json`), and give a new picture with words in it a Chinese copy next to the English one (`assets/readme/*-zh.*`).
 
-[README.ja.md](README.ja.md) is a community translation into Japanese. It may lag behind the English, and a commit that changes the README need not change it.
+[README.ja.md](README.ja.md), [README.tr.md](README.tr.md) and [README.vi.md](README.vi.md) are community translations into Japanese, Turkish and Vietnamese. They may lag behind the English, and a commit that changes the README need not change them. Only the English README and [README.zh-CN.md](README.zh-CN.md) must change together.
 
 ## The app's languages
 

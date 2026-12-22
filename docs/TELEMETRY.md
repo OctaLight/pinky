@@ -6,6 +6,8 @@ What never leaves the computer in usage statistics and crash reports: what is on
 
 ## Turning it off
 
+**In this fork (OctaLight/pinky), no telemetry backend is configured by default:** `telemetry.Endpoint` is empty, so no usage statistics or crash reports are sent to the upstream project's servers unless you opt in by setting a backend. Everything below describes the upstream behavior if you choose to enable a backend.
+
 - **Settings › Privacy › Share anonymous usage statistics and crash reports** turns both off. Turning it off also forgets what was counted and not yet sent; crash reports then stay on the computer.
 - **`DO_NOT_TRACK=1`** in the environment (any value but `0`, `false`, `no` or `off`) stops both, whatever the setting.
 - **`PINKY_TELEMETRY_URL=-`** sends nothing.
@@ -102,7 +104,7 @@ The home folder, the user's name, e-mail and IP addresses, long hex strings (tok
 
 ## Feedback
 
-**Help › Send Feedback…**, **Send Feedback…** in the menu bar icon's menu, and **Send feedback…** under Settings' sections open a form: a title (optional), a message, and **Attach diagnostics** (on by default), with **Review** to read exactly what is attached. **Open on GitHub** opens a new issue in [DIYgod/pinky](https://github.com/DIYgod/pinky/issues) with all of it filled in ([the Feedback issue form](../.github/ISSUE_TEMPLATE/feedback.yml)); the person reads it there and submits it with their GitHub account. **Issues are public.** Nothing is sent until they submit it on GitHub.
+**Help › Send Feedback…**, **Send Feedback…** in the menu bar icon's menu, and **Send feedback…** under Settings' sections open a form: a title (optional), a message, and **Attach diagnostics** (on by default), with **Review** to read exactly what is attached. **Open on GitHub** opens a new issue in [OctaLight/pinky](https://github.com/OctaLight/pinky/issues) with all of it filled in ([the Feedback issue form](../.github/ISSUE_TEMPLATE/feedback.yml)); the person reads it there and submits it with their GitHub account. **Issues are public.** Nothing is sent until they submit it on GitHub.
 
 Diagnostics hold:
 
@@ -143,6 +145,6 @@ By hand, with a release build (`make app`; development builds send nothing):
 
 - [ ] Settings › Privacy shows **Share anonymous usage statistics and crash reports** (on) and **What's shared**, which shows the report with counters such as `app.starts`.
 - [ ] `DO_NOT_TRACK=1 build/pinky/darwin-arm64/Pinky.app/Contents/MacOS/Pinky`: the switch reads *Off: DO_NOT_TRACK is set on this computer*.
-- [ ] Help › **Send Feedback…**, write something, **Open on GitHub**: the browser opens a new issue in DIYgod/pinky with the Feedback form filled in (the message, the version line, the diagnostics). This needs the form on `main`, a `feedback` label for it to apply, and, for people other than the repository's members, the repository to be public.
+- [ ] Help › **Send Feedback…**, write something, **Open on GitHub**: the browser opens a new issue in OctaLight/pinky with the Feedback form filled in (the message, the version line, the diagnostics). This needs the form on `main`, a `feedback` label for it to apply, and, for people other than the repository's members, the repository to be public.
 - [ ] `kill -QUIT $(pgrep -x Pinky)`, then open Pinky again: within a minute `worker/report.sh crashes` lists the crash, `SIGQUIT: quit`.
 - [ ] A day after the first run, `worker/report.sh` lists this computer's install among the installs, with its counters.

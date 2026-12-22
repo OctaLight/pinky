@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/icon/pinky-macos-1024.png" width="112" alt=""></p>
 <h1 align="center">Pinky</h1>
 <p align="center"><b>macOS、Windows、Linux から、あなたが見守る中で、どんな AI エージェントにも iPhone や Android スマートフォンを使わせられます。</b></p>
-<p align="center"><a href="https://github.com/DIYgod/pinky/releases/latest">ダウンロード</a> · <a href="#はじめに">はじめに</a> · <a href="#よくある質問">よくある質問</a> · <a href="https://discord.gg/S27b7SHjng">Discord</a></p>
+<p align="center"><a href="https://github.com/OctaLight/pinky/releases/latest">ダウンロード</a> · <a href="#はじめに">はじめに</a> · <a href="#よくある質問">よくある質問</a> · <a href="https://discord.gg/S27b7SHjng">Discord</a></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · 日本語 · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a></p>
 <p align="center"><sub>この README はコミュニティによる翻訳です。最新の内容は英語版の <a href="README.md">README.md</a> を参照してください。</sub></p>
 <p align="center"><img src="assets/readme/demo.gif" width="760" alt="Claude Code がメッセージに返信を入力し、Pinky は許可されるまで送信のタップを保留し、そのあとでテキストが送られる"><br><sub>Android 16 エミュレーターでの、Claude Code の実際の実行です。Pinky はデフォルトで支払いの前に確認します。この実行では、メッセージの前にも確認するようにしています。</sub></p>
@@ -48,7 +48,7 @@ Pinky をインストールし、スマートフォンを接続し、エージ�
 
 ### 1. Pinky をダウンロードしてインストールする
 
-[最新のリリース](https://github.com/DIYgod/pinky/releases/latest)から Pinky を入手します：
+[最新のリリース](https://github.com/OctaLight/pinky/releases/latest)から Pinky を入手します：
 
 - **Mac：** Apple silicon（M1 以降）の Mac なら `pinky-<version>-arm64.dmg` を、Intel の Mac なら `pinky-<version>-amd64.dmg` をダウンロードします。開いて Pinky を「アプリケーション」にドラッグします。[Homebrew](https://brew.sh) があれば、`brew install --cask diygod/tap/pinky` でも同じことができます。
 - **Windows：** `pinky-setup-<version>-amd64.exe` をダウンロードして実行します。管理者権限なしに、あなたのアカウントに Pinky をインストールします。インストーラーはまだ署名されていないので、SmartScreen が「Windows によって PC が保護されました」と表示することがあります：**詳細情報**を選んでから、**実行**を選んでください。インストールせずに Pinky を使うには、`pinky-<version>-windows-amd64.zip` を展開して `Pinky.exe` を開きます。
@@ -146,7 +146,7 @@ Pinky で **設定 › エージェント** を開き、使っているエージ
 
 <p align="center"><img src="assets/readme/agents.png" width="620" alt="設定 › エージェント › エージェントを接続：Claude Code は接続済みで、Claude Desktop、Codex、Cursor、VS Code には「接続」ボタンがある"></p>
 
-- **Claude Desktop：** 「接続」を押すと、Claude Desktop で Pinky の拡張機能が開きます。そこで **Install** をクリックしてください。[リリースのページ](https://github.com/DIYgod/pinky/releases/latest)の `pinky-<version>.mcpb` をダブルクリックしても同じです。
+- **Claude Desktop：** 「接続」を押すと、Claude Desktop で Pinky の拡張機能が開きます。そこで **Install** をクリックしてください。[リリースのページ](https://github.com/OctaLight/pinky/releases/latest)の `pinky-<version>.mcpb` をダブルクリックしても同じです。
 - **その他のエージェント：** **設定 › エージェント › エージェントを手動で追加** に、あなたの Pinky 用のコマンドが、それをコピーするボタンとともに表示されます。それを実行する MCP サーバー（stdio）を追加してください。Homebrew の cask か Linux のパッケージを使っている場合、JSON の設定では次のようになります：
 
   ```json

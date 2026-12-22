@@ -40,7 +40,11 @@ import (
 // nothing. A build may set it with
 // -ldflags "-X github.com/DIYgod/pinky/internal/telemetry.Endpoint=…".
 // Development builds never use it (endpoint).
-var Endpoint = "https://pinky-telemetry.rss3.workers.dev"
+//
+// This fork ships with Endpoint empty: it sends no usage or crash reports
+// to the upstream project's backend. To run your own telemetry backend,
+// set it with -ldflags at build time or point PINKY_TELEMETRY_URL at it.
+var Endpoint = ""
 
 // EndpointEnv overrides Endpoint, for a staging backend or a test. It also
 // lets a development build send, which it otherwise never does.

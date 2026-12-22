@@ -12,7 +12,7 @@ Pinky releases often, several times a day when there is something to ship, and n
    - **Windows package** (GitHub's Windows runner): decodes test streams with the FFmpeg that the Windows zip carries and starts a server with its adb.
    - **macOS**: `scripts/dist.sh darwin` builds Pinky.app for Apple silicon and Intel, each with its own FFmpeg and adb, signs them with the Developer ID, notarizes both disk images at once and staples the tickets to the disk images and the apps, then starts a server with each app's adb (the Intel one's where the runner has Rosetta).
    - **Publish** (Ubuntu), once the others passed: `release manifest` writes `latest.json`, the Homebrew cask `pinky.rb` and `SHA256SUMS`, and `scripts/publish.sh` creates the GitHub release as a draft, uploads everything (`latest.json` last) and publishes it.
-4. Within a quarter of an hour, the workflow of the tap, [DIYgod/homebrew-tap](https://github.com/DIYgod/homebrew-tap), takes `pinky.rb` from the latest release into `Casks/pinky.rb`, so this repository needs no token for the tap.
+4. Within a quarter of an hour, the workflow of the tap, [OctaLight/homebrew-tap](https://github.com/OctaLight/homebrew-tap), takes `pinky.rb` from the latest release into `Casks/pinky.rb`, so this repository needs no token for the tap.
 
 On this Mac the whole build, notarization included, takes about two minutes once FFmpeg and adb are built. On GitHub the first run (7 November 2026, without publishing) took 12 minutes: 5 of them went to building FFmpeg for both Macs, and Apple's notary service answered within a minute. Pinky's own adb adds about 13 minutes to the Linux and Windows job (7 for Windows, 6 for Linux) and 5 to the macOS one when the cache has no build of it (8 November 2026). Until 9 November 2026 releases built them again, since a tag's run finds no cache that another tag's run saved, and took 16 to 21 minutes from the push to the published release. Releases now restore both from caches made on main ([below](#the-caches-of-ffmpeg-and-adb)) and take about 8 minutes, most of them in the macOS job, which signs and notarizes.
 
@@ -96,7 +96,7 @@ Every build until 8 November 2026 was signed with a key committed in this reposi
   "notes": "- The version's notes from CHANGELOG.md, in Markdown.",
   "localized_notes": { "zh-Hans": "- The version's notes from CHANGELOG.zh-CN.md." },
   "assets": {
-    "darwin-amd64": { "url": "https://github.com/DIYgod/pinky/releases/download/v2026.1107.1/pinky-2026.1107.1-darwin-amd64.zip", "sha256": "…", "size": 17931709 },
+    "darwin-amd64": { "url": "https://github.com/OctaLight/pinky/releases/download/v2026.1107.1/pinky-2026.1107.1-darwin-amd64.zip", "sha256": "…", "size": 17931709 },
     "darwin-arm64": { "url": "…/pinky-2026.1107.1-darwin-arm64.zip", "sha256": "…", "size": 16508868 },
     "linux-amd64": { "url": "…/pinky-2026.1107.1-linux-amd64.tar.gz", "sha256": "…", "size": 14804370 },
     "windows-amd64": { "url": "…/pinky-setup-2026.1107.1-amd64.exe", "sha256": "…", "size": 14000000 }
@@ -104,7 +104,7 @@ Every build until 8 November 2026 was signed with a key committed in this reposi
 }
 ```
 
-`https://github.com/DIYgod/pinky/releases/latest/download/latest.json` is always the newest release's: a release becomes the latest only when no newer one is out, and `latest.json` is uploaded after the files it names, before the release is published. `date` is when the release was assembled, in UTC. `notes` is the version's section of CHANGELOG.md without its heading, which `go run ./scripts/release notes <version>` prints. `localized_notes` has the version's section of each translation of the changelog, by the language tag of the app's catalogs (`zh-Hans`: CHANGELOG.zh-CN.md, which `go run ./scripts/release notes -lang zh-Hans <version>` prints); a translation without the version is left out, with a warning, and the app shows `notes` in its place. Versions of the app from before the field (8 November 2026) read only `notes`.
+`https://github.com/OctaLight/pinky/releases/latest/download/latest.json` is always the newest release's: a release becomes the latest only when no newer one is out, and `latest.json` is uploaded after the files it names, before the release is published. `date` is when the release was assembled, in UTC. `notes` is the version's section of CHANGELOG.md without its heading, which `go run ./scripts/release notes <version>` prints. `localized_notes` has the version's section of each translation of the changelog, by the language tag of the app's catalogs (`zh-Hans`: CHANGELOG.zh-CN.md, which `go run ./scripts/release notes -lang zh-Hans <version>` prints); a translation without the version is left out, with a warning, and the app shows `notes` in its place. Versions of the app from before the field (8 November 2026) read only `notes`.
 
 `assets` also has `android-arm64`, `pinky-android.apk`, with its `version_code` (the APK's versionCode, read from its `assets/pinky-companion.json`): Pinky for Android offers an update only when it is higher than its own, since the APK changes only when the app does. Desktop Pinky reads only its own platform's asset and ignores this one.
 
@@ -122,21 +122,21 @@ The command that the Homebrew cask (`/opt/homebrew/bin/pinkyctl`) and the Linux 
 
 Done once.
 
-1. **The tap.** `CREATE=1 scripts/release.sh setup` creates [DIYgod/homebrew-tap](https://github.com/DIYgod/homebrew-tap) (public) when it does not exist, copies in its workflow and README from `scripts/release/homebrew-tap/`, and lists the secrets the release workflow lacks. Run `scripts/release.sh setup` again whenever `scripts/release/homebrew-tap/` changes.
+1. **The tap.** `CREATE=1 scripts/release.sh setup` creates [OctaLight/homebrew-tap](https://github.com/OctaLight/homebrew-tap) (public) when it does not exist, copies in its workflow and README from `scripts/release/homebrew-tap/`, and lists the secrets the release workflow lacks. Run `scripts/release.sh setup` again whenever `scripts/release/homebrew-tap/` changes.
 2. **The Developer ID certificate, `MACOS_CERTIFICATE` and `MACOS_CERTIFICATE_PASSWORD`.** In Keychain Access, under My Certificates in the login keychain, right-click "Developer ID Application: NATURAL SELECTION LABS PTE. LTD. (492J8Q67PF)", choose Export, and save it as a `.p12` with a new password. Then (gh asks for the password, so it never lands in a file):
 
    ```sh
-   base64 -i ~/Desktop/developer-id.p12 | gh secret set MACOS_CERTIFICATE --repo DIYgod/pinky
-   gh secret set MACOS_CERTIFICATE_PASSWORD --repo DIYgod/pinky
+   base64 -i ~/Desktop/developer-id.p12 | gh secret set MACOS_CERTIFICATE --repo OctaLight/pinky
+   gh secret set MACOS_CERTIFICATE_PASSWORD --repo OctaLight/pinky
    rm ~/Desktop/developer-id.p12
    ```
 
 3. **An App Store Connect API key for notarization, `NOTARY_API_KEY`, `NOTARY_API_KEY_ID` and `NOTARY_API_ISSUER`.** At <https://appstoreconnect.apple.com/access/integrations/api> (Users and Access › Integrations › App Store Connect API › Team Keys; it takes the Admin or Account Holder role), add a key with the Developer role, download its `AuthKey_<id>.p8` (Apple offers it once), and note its Key ID and the Issuer ID above the list. A key that other workflows of the team already use works too.
 
    ```sh
-   gh secret set NOTARY_API_KEY --repo DIYgod/pinky < ~/Downloads/AuthKey_<id>.p8
-   gh secret set NOTARY_API_KEY_ID --repo DIYgod/pinky --body <key id>
-   gh secret set NOTARY_API_ISSUER --repo DIYgod/pinky --body <issuer id>
+   gh secret set NOTARY_API_KEY --repo OctaLight/pinky < ~/Downloads/AuthKey_<id>.p8
+   gh secret set NOTARY_API_KEY_ID --repo OctaLight/pinky --body <key id>
+   gh secret set NOTARY_API_ISSUER --repo OctaLight/pinky --body <issuer id>
    ```
 
    The Apple ID instead also works: `APPLE_ID`, `APPLE_TEAM_ID` (492J8Q67PF) and `APPLE_APP_PASSWORD`, an app-specific password from <https://account.apple.com>.
@@ -145,7 +145,7 @@ Done once.
 
    Done on 8 November 2026: certificate SHA-256 `7A:0F:AA:EF:34:62:6E:B2:9B:88:99:55:8E:A2:FE:49:13:40:12:59:1F:43:8D:6C:B9:4B:6B:9F:16:D6:19:EF`, valid until 8 November 2056; `dumpsys package app.pinky.companion` shows its signer as `signatures:[a9ed84e0]`. The keystore (base64, as the secret holds it) and its password are in the 1Password item, and nowhere else but the secrets.
 
-   Keep that copy: GitHub never shows a secret again, and without the key no release can update the copies of Pinky for Android installed until then. To set the secrets from it again: `op read "op://Employee/Pinky release: Companion signing key (Android) for GitHub Actions/keystore" | gh secret set COMPANION_KEYSTORE --repo DIYgod/pinky`, and the same with `password` for `COMPANION_KEYSTORE_PASSWORD`. If the key leaks, run the script again (it makes a new key, a new item and new secrets) and delete the old item: the next release replaces every installed copy of Pinky for Android, and each phone's owner sees a notice once.
+   Keep that copy: GitHub never shows a secret again, and without the key no release can update the copies of Pinky for Android installed until then. To set the secrets from it again: `op read "op://Employee/Pinky release: Companion signing key (Android) for GitHub Actions/keystore" | gh secret set COMPANION_KEYSTORE --repo OctaLight/pinky`, and the same with `password` for `COMPANION_KEYSTORE_PASSWORD`. If the key leaks, run the script again (it makes a new key, a new item and new secrets) and delete the old item: the next release replaces every installed copy of Pinky for Android, and each phone's owner sees a notice once.
 
 All three Apple secrets were done on 7 November 2026, with an API key named "Pinky GitHub Actions notary". GitHub never shows a secret again, so the owner keeps the `.p12`, its password and the `.p8` in 1Password, as the "Pinky release: …" items.
 
@@ -171,15 +171,15 @@ gh workflow run release.yml --ref <branch> -f tag=v2026.1107.1 -f publish=false
 
 `publish` is for when the workflow cannot run (GitHub Actions is down, or a secret has expired). It publishes the same release as the workflow, so cancel the tag's run before you publish the tag from the Mac. It needs the companion's release key, which only the secrets and the owner's 1Password item hold: put the keystore in a file of its own for the run (`op read "op://Employee/Pinky release: Companion signing key (Android) for GitHub Actions/keystore" | base64 --decode > <file>`), set `PINKY_COMPANION_KEYSTORE` to that file and `PINKY_COMPANION_KEYSTORE_PASSWORD` to the item's password, and delete the file afterwards. A dry run (`build`) does without it and carries the companion's development build instead, with a warning.
 
-To build a tag on GitHub and publish nothing, to check the workflow say, run it with publish off: `gh workflow run release.yml --repo DIYgod/pinky -f tag=<tag> -f publish=false`. The files stay with the run, as its artifacts, for three days.
+To build a tag on GitHub and publish nothing, to check the workflow say, run it with publish off: `gh workflow run release.yml --repo OctaLight/pinky -f tag=<tag> -f publish=false`. The files stay with the run, as its artifacts, for three days.
 
 ## When something fails
 
-- **The release workflow failed:** open the run in [Actions](https://github.com/DIYgod/pinky/actions/workflows/release.yml) and choose "Re-run failed jobs". Running it again for the same tag is safe: a draft release gets its files replaced, a published one keeps its files. A re-run uses the workflow as it was at the tag, so when the fix is in the workflow itself, push it to main and run `scripts/release.sh trigger <tag>`, which runs main's workflow on the tag's code (as for v2026.1128.4, whose Windows job looked for an FFmpeg archive that FFmpeg-Builds had renamed).
+- **The release workflow failed:** open the run in [Actions](https://github.com/OctaLight/pinky/actions/workflows/release.yml) and choose "Re-run failed jobs". Running it again for the same tag is safe: a draft release gets its files replaced, a published one keeps its files. A re-run uses the workflow as it was at the tag, so when the fix is in the workflow itself, push it to main and run `scripts/release.sh trigger <tag>`, which runs main's workflow on the tag's code (as for v2026.1128.4, whose Windows job looked for an FFmpeg archive that FFmpeg-Builds had renamed).
 - **The tag was pushed but no release came:** the run says why (often a missing or expired secret). Fix it and re-run, or `scripts/release.sh trigger <tag>`, or `scripts/release.sh publish <tag>` from the Mac.
-- **The cask is behind:** the tap's [workflow](https://github.com/DIYgod/homebrew-tap/actions) runs every 15 minutes; "Run workflow" runs it now. GitHub turns its schedule off after 60 days without a commit to the tap, and "Run workflow" turns it on again.
+- **The cask is behind:** the tap's [workflow](https://github.com/OctaLight/homebrew-tap/actions) runs every 15 minutes; "Run workflow" runs it now. GitHub turns its schedule off after 60 days without a commit to the tap, and "Run workflow" turns it on again.
 - **A release is broken:** release a fix. Do not delete or move a published tag; installed apps and the cask follow the newest version.
-- **A release took 15 minutes or more:** it built FFmpeg or adb (its Build step says "FFmpeg for … (a few minutes the first time)" or "adb for …"), because main had no cache of them: the push changed their scripts, or the latest run of [Release caches](https://github.com/DIYgod/pinky/actions/workflows/release-cache.yml) failed or has not finished. "Run workflow" there makes them for the next release.
+- **A release took 15 minutes or more:** it built FFmpeg or adb (its Build step says "FFmpeg for … (a few minutes the first time)" or "adb for …"), because main had no cache of them: the push changed their scripts, or the latest run of [Release caches](https://github.com/OctaLight/pinky/actions/workflows/release-cache.yml) failed or has not finished. "Run workflow" there makes them for the next release.
 - **Two releases at once:** each tag runs on its own. The later version becomes the latest release whichever finishes first, and the cask never goes back to an older version.
 
 ## Changing the pipeline

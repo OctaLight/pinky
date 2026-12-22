@@ -20,9 +20,9 @@ import (
 // helperDocs is how to install the WebDriverAgent helper, and
 // helperAgainDocs how to install it again when its signature runs out.
 const (
-	helperDocs      = "https://github.com/DIYgod/pinky/blob/main/docs/notes/ios.md#installing-pinky-for-iphone"
-	helperAgainDocs = "https://github.com/DIYgod/pinky/blob/main/docs/notes/ios.md#when-pinky-for-iphones-signature-runs-out"
-	legacyWDADocs   = "https://github.com/DIYgod/pinky/blob/main/docs/notes/ios.md#iphones-on-ios-16-to-173"
+	helperDocs      = "https://github.com/OctaLight/pinky/blob/main/docs/notes/ios.md#installing-pinky-for-iphone"
+	helperAgainDocs = "https://github.com/OctaLight/pinky/blob/main/docs/notes/ios.md#when-pinky-for-iphones-signature-runs-out"
+	legacyWDADocs   = "https://github.com/OctaLight/pinky/blob/main/docs/notes/ios.md#iphones-on-ios-16-to-173"
 )
 
 // helperLink is how to install an iPhone's helper: again, when Pinky knows

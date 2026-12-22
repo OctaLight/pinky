@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/icon/pinky-macos-1024.png" width="112" alt=""></p>
 <h1 align="center">Pinky</h1>
 <p align="center"><b>Để AI dùng iPhone hoặc điện thoại Android của bạn, với bạn luôn ở trong vòng kiểm soát: bất kỳ agent nào từ macOS, Windows hay Linux, hoặc chính Pinky, ngay trên điện thoại.</b></p>
-<p align="center"><a href="https://github.com/DIYgod/pinky/releases/latest">Tải xuống</a> · <a href="#bắt-đầu">Bắt đầu</a> · <a href="#câu-hỏi-thường-gặp">Câu hỏi thường gặp</a> · <a href="https://discord.gg/S27b7SHjng">Discord</a></p>
+<p align="center"><a href="https://github.com/OctaLight/pinky/releases/latest">Tải xuống</a> · <a href="#bắt-đầu">Bắt đầu</a> · <a href="#câu-hỏi-thường-gặp">Câu hỏi thường gặp</a> · <a href="https://discord.gg/S27b7SHjng">Discord</a></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.tr.md">Türkçe</a> · Tiếng Việt</p>
 <p align="center"><sub>README này là bản dịch của cộng đồng. Nội dung mới nhất xem ở bản tiếng Anh <a href="README.md">README.md</a>.</sub></p>
 <p align="center"><img src="assets/readme/demo.gif" width="760" alt="Claude Code gõ một câu trả lời trong Tin nhắn; Pinky giữ lần chạm Gửi cho đến khi được cho phép, rồi tin nhắn mới được gửi đi"><br><sub>Một lần chạy thật của Claude Code trên trình giả lập Android 16. Theo mặc định Pinky hỏi trước khi thanh toán; lần chạy này cũng hỏi trước khi gửi tin nhắn.</sub></p>
@@ -51,7 +51,7 @@ Cài Pinky, kết nối điện thoại và thêm Pinky vào agent của bạn. 
 
 ### 1. Tải xuống và cài đặt Pinky
 
-Lấy Pinky từ [bản phát hành mới nhất](https://github.com/DIYgod/pinky/releases/latest):
+Lấy Pinky từ [bản phát hành mới nhất](https://github.com/OctaLight/pinky/releases/latest):
 
 - **Mac:** tải `pinky-<version>-arm64.dmg` cho máy Mac dùng Apple silicon (M1 trở lên) hoặc `pinky-<version>-amd64.dmg` cho máy Mac Intel. Mở nó và kéo Pinky vào Applications. Với [Homebrew](https://brew.sh), `brew install --cask diygod/tap/pinky` cũng cho kết quả tương tự.
 - **Windows:** tải `pinky-setup-<version>-amd64.exe` và chạy nó. Nó cài Pinky cho tài khoản của bạn, không cần quyền quản trị viên. Trình cài đặt chưa được ký, nên SmartScreen có thể nói rằng Windows đã bảo vệ PC của bạn: chọn **Thông tin thêm**, rồi **Vẫn chạy**. Để dùng Pinky mà không cài, giải nén `pinky-<version>-windows-amd64.zip` và mở `Pinky.exe`.
@@ -160,7 +160,7 @@ Trong Pinky, mở **Settings › Agents** và nhấp **Connect** bên cạnh age
 
 <p align="center"><img src="assets/readme/agents.png" width="620" alt="Settings › Agents › Connect an agent: Claude Code đã kết nối; Claude Desktop, Codex, Cursor và VS Code với các nút Connect"></p>
 
-- **Claude Desktop:** Connect mở tiện ích mở rộng của Pinky trong Claude Desktop; nhấp **Install** ở đó. Nhấp đúp `pinky-<version>.mcpb` từ [trang phát hành](https://github.com/DIYgod/pinky/releases/latest) cũng cho kết quả tương tự.
+- **Claude Desktop:** Connect mở tiện ích mở rộng của Pinky trong Claude Desktop; nhấp **Install** ở đó. Nhấp đúp `pinky-<version>.mcpb` từ [trang phát hành](https://github.com/OctaLight/pinky/releases/latest) cũng cho kết quả tương tự.
 - **Các agent khác:** **Settings › Agents › Add an agent by hand** hiển thị lệnh cho bản sao Pinky của bạn, với các nút sao chép nó. Thêm một máy chủ MCP (stdio) chạy nó. Trong cấu hình JSON, với bản cài Homebrew cask hoặc gói Linux:
 
   ```json
@@ -242,7 +242,7 @@ Agent của bạn cũng có thể giao cho Ask Pinky cả một nhiệm vụ, th
 
 Ứng dụng của Pinky trên điện thoại, tên Pinky ở đó, cũng có thể tự làm một nhiệm vụ đơn giản trên điện thoại đó, không cần máy tính. Nó hoạt động như Ask Pinky, với một mô hình AI và khóa API bạn chọn: bạn gõ nhiệm vụ trong Pinky trên điện thoại và chạm **Start**, và Pinky rời màn hình của chính nó và làm việc trong các ứng dụng khác trong khi bạn theo dõi. Các quy tắc của Pinky cũng áp dụng ở đó: nó hỏi bạn trước các bước rủi ro (Settings › When should Pinky ask you?), giao điện thoại cho bạn để nhập mật khẩu và mã, dừng ở các giới hạn của nó và khi bạn chạm **Stop**, và giữ các nhiệm vụ trong Activity của nó. Khóa ở lại trên điện thoại và chỉ đi tới dịch vụ đó. Pinky trên điện thoại cung cấp cùng các dịch vụ mô hình, việc kiểm tra khi lưu và thống kê sử dụng như Pinky trên máy tính. Bạn có thể nói một nhiệm vụ thay vì gõ, nhắn tin cho Pinky trong khi nó làm việc và **Continue** một nhiệm vụ đã kết thúc, và nó ghi nhớ các ghi chú bạn giữ, trong Settings › Memory của chính nó. Trong khi Pinky trên máy tính dùng điện thoại, ứng dụng nói vậy, và bạn có thể bắt đầu một nhiệm vụ ở đó khi nó xong. Pinky trên máy tính nói điều này một lần trên trang của điện thoại, và trong Settings › Phones dưới **Tasks on the phone**, với cách thiết lập.
 
-- **Android:** cài ứng dụng của Pinky từ trang của điện thoại trong Pinky (**Install**), hoặc không cần máy tính: mở [`pinky-android.apk`](https://github.com/DIYgod/pinky/releases/latest/download/pinky-android.apk) của bản phát hành mới nhất trên điện thoại và cài nó ([thêm](#install-companion-by-hand)). Mở Pinky trên điện thoại và làm theo các bước của nó: bật Pinky trong cài đặt Trợ năng của Android (từ Android 13, Android có thể trước hết yêu cầu bạn cho phép cài đặt bị hạn chế trong Thông tin ứng dụng của Pinky; ứng dụng chỉ cách), rồi chọn mô hình AI và thêm khóa API của nó. Sau đó Pinky đề nghị giữ chính nó chạy, vì Android và một số hãng điện thoại dừng ứng dụng trong nền. Trong khi một nhiệm vụ chạy, một viên nhỏ nổi trên các ứng dụng khác cho thấy Pinky làm gì, và một thẻ hỏi bạn khi nó cần bạn. Pinky trên Android cũng có thể:
+- **Android:** cài ứng dụng của Pinky từ trang của điện thoại trong Pinky (**Install**), hoặc không cần máy tính: mở [`pinky-android.apk`](https://github.com/OctaLight/pinky/releases/latest/download/pinky-android.apk) của bản phát hành mới nhất trên điện thoại và cài nó ([thêm](#install-companion-by-hand)). Mở Pinky trên điện thoại và làm theo các bước của nó: bật Pinky trong cài đặt Trợ năng của Android (từ Android 13, Android có thể trước hết yêu cầu bạn cho phép cài đặt bị hạn chế trong Thông tin ứng dụng của Pinky; ứng dụng chỉ cách), rồi chọn mô hình AI và thêm khóa API của nó. Sau đó Pinky đề nghị giữ chính nó chạy, vì Android và một số hãng điện thoại dừng ứng dụng trong nền. Trong khi một nhiệm vụ chạy, một viên nhỏ nổi trên các ứng dụng khác cho thấy Pinky làm gì, và một thẻ hỏi bạn khi nó cần bạn. Pinky trên Android cũng có thể:
   - chạy các nhiệm vụ của nó trên một **Background screen** ẩn và hiển thị chúng trong một cửa sổ nổi nhỏ, để bạn vẫn dùng điện thoại trong lúc đó (Settings › Background screen; Android 13 trở lên, với Gỡ lỗi không dây);
   - hiển thị một **Floating button** trên các ứng dụng khác để hỏi Pinky về những gì màn hình hiển thị: chạm hai lần để gõ một câu hỏi, chạm và giữ để nói (Settings › This phone, hoặc ô Cài đặt nhanh của nó);
   - là **Digital assistant app** của điện thoại (Cài đặt › Ứng dụng › Ứng dụng mặc định của Android), để nút hoặc cử chỉ trợ lý của điện thoại, thường là giữ nút nguồn, hỏi Pinky về những gì màn hình hiển thị;

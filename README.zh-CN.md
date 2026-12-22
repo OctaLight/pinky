@@ -1,8 +1,9 @@
 <p align="center"><img src="assets/icon/pinky-macos-1024.png" width="112" alt=""></p>
 <h1 align="center">Pinky</h1>
 <p align="center"><b>让 AI 用上你的 iPhone 和 Android 手机，关键一步你说了算：可以是 Mac、Windows、Linux 上的任何 Agent，也可以是手机上的 Pinky 自己。</b></p>
-<p align="center"><a href="https://github.com/DIYgod/pinky/releases/latest">下载</a> · <a href="#开始使用">开始使用</a> · <a href="#常见问题">常见问题</a> · <a href="https://discord.gg/S27b7SHjng">Discord</a></p>
+<p align="center"><a href="https://github.com/OctaLight/pinky/releases/latest">下载</a> · <a href="#开始使用">开始使用</a> · <a href="#常见问题">常见问题</a> · <a href="https://discord.gg/S27b7SHjng">Discord</a></p>
 <p align="center"><a href="README.md">English</a> · 简体中文 · <a href="README.ja.md">日本語</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a></p>
+<p align="center"><sub>本项目是 <a href="https://github.com/DIYgod/pinky">DIYgod/pinky</a> 的分支；差异见 <a href="FORK.md">FORK.md</a>。</sub></p>
 <p align="center"><img src="assets/readme/demo-zh.gif" width="760" alt="Claude Code 在短信里输入回复，Pinky 扣住「发送」这一下，等你允许后才发出去"><br><sub>在 Android 16 模拟器上真实运行的 Claude Code。Pinky 默认只在付款前询问，这次还设了发消息前也要问。</sub></p>
 
 Pinky 让任何 Agent（Claude Code、Claude Desktop、Codex、Cursor，或者一段脚本）通过 MCP 操作真实的 iPhone 或 Android 手机。你在电脑上看着它干活，有风险的步骤由你批准，随时可以接管，事后还能回看。Pinky 也能用你选的 AI 模型自己完成任务：在电脑上交给它，或者直接在手机上的 Pinky 应用里让它做，完全不用电脑。不管任务由谁来做，审批都由 Pinky 的网关执行，不靠给 Agent 的指令。
@@ -50,7 +51,7 @@ Pinky 让任何 Agent（Claude Code、Claude Desktop、Codex、Cursor，或者�
 
 ### 1. 下载并安装 Pinky
 
-从[最新发布](https://github.com/DIYgod/pinky/releases/latest)下载 Pinky：
+从[最新发布](https://github.com/OctaLight/pinky/releases/latest)下载 Pinky：
 
 - **Mac**：Apple 芯片（M1 或更新）的 Mac 下载 `pinky-<version>-arm64.dmg`，Intel Mac 下载 `pinky-<version>-amd64.dmg`。打开后把 Pinky 拖进「应用程序」。用 [Homebrew](https://brew.sh) 的话，`brew install --cask diygod/tap/pinky` 也一样。
 - **Windows**：下载 `pinky-setup-<version>-amd64.exe` 并运行。它会把 Pinky 装在你自己的账户下，不需要管理员权限。安装程序暂时还没有签名，所以 SmartScreen 可能会提示「Windows 已保护你的电脑」：点「更多信息」，再点「仍要运行」。不想安装的话，解压 `pinky-<version>-windows-amd64.zip`，打开里面的 `Pinky.exe` 就行。
@@ -159,7 +160,7 @@ iOS 17.4 到 26 的 iPhone 通过手机上一个运行 WebDriverAgent 的应用�
 
 <p align="center"><img src="assets/readme/agents-zh.png" width="620" alt="「设置 › 智能体 › 接入智能体」：Claude Code 已接入；Claude Desktop、Codex、Cursor 和 VS Code 旁边是「接入」按钮"></p>
 
-- **Claude Desktop**：「接入」会在 Claude Desktop 里打开 Pinky 的扩展，在那里点「Install」。双击[发布页](https://github.com/DIYgod/pinky/releases/latest)上的 `pinky-<version>.mcpb` 效果一样。在 Windows 上，如果 Claude Desktop 没有被设为打开这类文件（比如从 Microsoft Store 安装的版本），「接入」会改为在文件资源管理器中显示 `Pinky.mcpb`，请把它拖到 Claude Desktop 的「设置 › 扩展」里。
+- **Claude Desktop**：「接入」会在 Claude Desktop 里打开 Pinky 的扩展，在那里点「Install」。双击[发布页](https://github.com/OctaLight/pinky/releases/latest)上的 `pinky-<version>.mcpb` 效果一样。在 Windows 上，如果 Claude Desktop 没有被设为打开这类文件（比如从 Microsoft Store 安装的版本），「接入」会改为在文件资源管理器中显示 `Pinky.mcpb`，请把它拖到 Claude Desktop 的「设置 › 扩展」里。
 - **其他 Agent**：「设置 › 智能体 › 手动添加智能体」会给出适用于你这份 Pinky 的命令，旁边有复制按钮。添加一个运行这条命令的 MCP 服务器（stdio）。用 Homebrew cask 或 Linux 软件包安装时，JSON 配置写成：
 
   ```json
@@ -242,7 +243,7 @@ Android 手机不必和电脑在同一个网络里。电脑和手机都装上 [T
 
 手机上的 Pinky 应用（在手机上就叫 Pinky）也能自己在这台手机上完成简单的任务，不需要电脑。它和「交给 Pinky」一样，用你选的 AI 模型和 API 密钥：在手机上的 Pinky 里写下任务，点「开始」，Pinky 就离开自己的界面，到其他 App 里操作，你在旁边看着。Pinky 的规则在手机上同样有效：有风险的步骤会先问你（「设置 › Pinky 应在何时询问你？」），遇到密码和验证码会把手机交给你，到了上限或你点「停止」就停下，做过的任务都在它的「活动」里。密钥只保存在手机上，也只发给那个服务。手机上的 Pinky 和电脑上的一样，提供同样的模型服务、保存时的检查和用量统计。你可以用说的代替打字，在它工作时给它发消息，任务结束后点「继续」让它接着做；你同意保存的记忆在它自己的「设置 › 记忆」里。电脑上的 Pinky 正在使用这台手机时，应用会告诉你，等它用完就可以在手机上开始任务。电脑上的 Pinky 会在手机页面上提示一次，「设置 › 手机」里的「在手机上做任务」也有说明和设置方法。
 
-- **Android**：在 Pinky 的手机页面上点「安装」装上 Pinky 的应用；不用电脑也行：在手机上打开最新版本的 [`pinky-android.apk`](https://github.com/DIYgod/pinky/releases/latest/download/pinky-android.apk) 并安装（[详见](#install-companion-by-hand)）。在手机上打开 Pinky，按它的步骤来：先在 Android 的无障碍设置里打开 Pinky（Android 13 起，系统可能要你先在 Pinky 的应用信息里允许受限设置，应用里有说明），再选择 AI 模型并添加 API 密钥。之后 Pinky 会提出让自己保持运行，因为 Android 和一些手机厂商会在后台停掉应用。任务进行时，其他 App 上方会浮着一个小胶囊显示 Pinky 在做什么，需要你处理时会弹出卡片。Android 上的 Pinky 还能：
+- **Android**：在 Pinky 的手机页面上点「安装」装上 Pinky 的应用；不用电脑也行：在手机上打开最新版本的 [`pinky-android.apk`](https://github.com/OctaLight/pinky/releases/latest/download/pinky-android.apk) 并安装（[详见](#install-companion-by-hand)）。在手机上打开 Pinky，按它的步骤来：先在 Android 的无障碍设置里打开 Pinky（Android 13 起，系统可能要你先在 Pinky 的应用信息里允许受限设置，应用里有说明），再选择 AI 模型并添加 API 密钥。之后 Pinky 会提出让自己保持运行，因为 Android 和一些手机厂商会在后台停掉应用。任务进行时，其他 App 上方会浮着一个小胶囊显示 Pinky 在做什么，需要你处理时会弹出卡片。Android 上的 Pinky 还能：
   - 在隐藏的「后台屏幕」上执行任务，并用一个小悬浮窗显示进度，你可以同时照常用手机（「设置 › 后台屏幕」；需要 Android 13 及以上，并打开无线调试）；
   - 在其他 App 上方显示「悬浮按钮」，用来问 Pinky 屏幕上的内容：双击打字提问，长按说话（「设置 › 这台手机」，或者用它的快捷设置图块）；
   - 做手机的「数字助理应用」（Android 的「设置 › 应用 › 默认应用」），这样用手机唤起助理的按键或手势（常见的是长按电源键）就能问 Pinky 屏幕上的内容；

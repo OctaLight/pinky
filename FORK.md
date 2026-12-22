@@ -1,0 +1,53 @@
+# About this fork
+
+This repository is a fork of [DIYgod/pinky](https://github.com/DIYgod/pinky),
+a Go desktop app that lets AI agents operate a real iPhone or Android phone
+over MCP, with the person watching, approving risky steps and taking over.
+All credit for the design and the original implementation belongs to the
+upstream author and contributors. Licensed under Apache-2.0; see [LICENSE](LICENSE).
+
+This fork was created as a full mirror (all branches and tags) and then
+adjusted so that a build made here points at **this** repository instead of
+upstream. The changes below are deliberate; they are not upstream bugs.
+
+## What was changed for the fork
+
+- **Update feed.** `internal/update/feed.go` `Repo` and the Android companion's
+  `UpdateRules` / `UpdateCheck` now use `OctaLight/pinky`, so the app checks
+  this repository's releases for updates.
+- **Feedback issues.** `internal/telemetry/issue.go` `IssueRepo` now opens
+  feedback issues on `OctaLight/pinky`.
+- **Release tooling.** `scripts/release.sh`, `scripts/publish.sh`,
+  `scripts/companion-key.sh` and `scripts/release/main.go` default to the
+  `OctaLight/pinky` releases repo and the `OctaLight/homebrew-tap` tap.
+  All are still overridable with `RELEASES_REPO` / `TAP_REPO` / `REPO`.
+- **In-app links and MCP manifest.** Help/documentation links in `ui/` and the
+  MCP extension manifest in `internal/agents/bundle.go` now point here.
+- **Telemetry is off by default.** `internal/telemetry.Endpoint` is empty, so
+  this fork sends no usage or crash reports to the upstream backend. To run
+  your own backend, set it with `-ldflags` or `PINKY_TELEMETRY_URL`.
+- **Documentation.** Download links in all five README translations, the
+  release and telemetry docs, `CLAUDE.md`, `AGENTS.md` and this file reflect
+  the fork. Test fixtures that embed the repo path were updated to match.
+
+## What was intentionally left unchanged
+
+- **Go module path** `github.com/DIYgod/pinky` in `go.mod` and all import
+  statements. Changing it would rewrite ~1,960 imports and the `go install`
+  path for no functional gain; a module path is an identifier, not a URL.
+  Do not "fix" these to OctaLight.
+- **Upstream attribution** in developer notes (`docs/notes/`), the DESIGN
+  byline, the `go-ios` fork replacement in `go.mod`, and the app's copyright
+  string. Apache-2.0 requires keeping upstream copyright notices.
+- **Apple signing identity** (Team ID `492J8Q67PF` in
+  `internal/update/install_darwin.go` and `RELEASE_SIGN` in the `Makefile`).
+  This is a security trust root: macOS updates are verified against the
+  Developer ID that signs the official binaries. Replacing it with a made-up
+  value would break update verification, and this fork has no signing
+  certificate of its own. If you publish signed macOS/iOS builds under your
+  own Apple team, change these together with the release workflow secrets.
+- **Upstream telemetry backend** (`worker/`) is left as the reference
+  implementation for anyone who wants to host their own.
+- **The single large CHANGELOG** (`CHANGELOG.md` / `CHANGELOG.zh-CN.md`, one
+  section per release) is kept as one file: `scripts/release notes` and the
+  in-app "What's new" feed parse it by heading. Splitting it would break both.

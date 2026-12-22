@@ -19,14 +19,14 @@
 #                                    a public repository), and list the secrets
 #                                    the release workflow lacks
 #
-# RELEASES_REPO and TAP_REPO name the repositories (DIYgod/pinky,
-# DIYgod/homebrew-tap).
+# RELEASES_REPO and TAP_REPO name the repositories (OctaLight/pinky,
+# OctaLight/homebrew-tap).
 set -eu
 
 cd "$(dirname "$0")/.."
 root=$(pwd)
-repo=${RELEASES_REPO:-DIYgod/pinky}
-tap=${TAP_REPO:-DIYgod/homebrew-tap}
+repo=${RELEASES_REPO:-OctaLight/pinky}
+tap=${TAP_REPO:-OctaLight/homebrew-tap}
 export RELEASES_REPO=$repo TAP_REPO=$tap
 
 say() { printf '==> %s\n' "$*" >&2; }
@@ -140,7 +140,7 @@ setup)
 	if git -C "$work/tap" diff --cached --quiet; then
 		say "$tap is up to date"
 	else
-		git -C "$work/tap" commit --quiet -m "chore: update from DIYgod/pinky's scripts/release/homebrew-tap"
+		git -C "$work/tap" commit --quiet -m "chore: update from OctaLight/pinky's scripts/release/homebrew-tap"
 		git -C "$work/tap" push --quiet origin HEAD:refs/heads/main
 		say "updated $tap"
 	fi

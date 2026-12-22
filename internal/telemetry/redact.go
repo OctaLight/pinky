@@ -129,8 +129,10 @@ func (r *Redactor) Learn(s string) {
 }
 
 // keep are words a redactor leaves alone, such as Pinky's module path in a
-// stack, which holds its author's name.
-var keep = []string{"github.com/DIYgod/pinky"}
+// stack, which holds its author's name. The module path is still the upstream
+// one (it is an identifier, not a URL), so keep it alongside this fork's
+// repository path.
+var keep = []string{"github.com/DIYgod/pinky", "github.com/OctaLight/pinky"}
 
 // String returns s without what could identify the person.
 func (r *Redactor) String(s string) string {

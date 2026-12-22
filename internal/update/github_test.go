@@ -70,10 +70,10 @@ func (g *gitHub) feed() []byte {
 	cl := ""
 	if len(g.changelog) > 0 {
 		cl = fmt.Sprintf(`"changelog": {"url": %q, "sha256": %q, "size": %d}, `,
-			g.links.URL+"/DIYgod/pinky/releases/download/v"+g.version+"/changelog.json", sum(g.changelog), len(g.changelog))
+			g.links.URL+"/OctaLight/pinky/releases/download/v"+g.version+"/changelog.json", sum(g.changelog), len(g.changelog))
 	}
 	return fmt.Appendf(nil, `{"version": %q, "tag": "v%s", "notes": "- New", %s"assets": {%q: {"url": %q, "sha256": %q, "size": %d}}}`,
-		g.version, g.version, cl, Platform(), g.links.URL+"/DIYgod/pinky/releases/download/v"+g.version+"/Pinky.zip", sum(g.pkg), len(g.pkg))
+		g.version, g.version, cl, Platform(), g.links.URL+"/OctaLight/pinky/releases/download/v"+g.version+"/Pinky.zip", sum(g.pkg), len(g.pkg))
 }
 
 func (g *gitHub) serveAPI(w http.ResponseWriter, r *http.Request) {
@@ -86,18 +86,18 @@ func (g *gitHub) serveAPI(w http.ResponseWriter, r *http.Request) {
 	extra := ""
 	if len(g.changelog) > 0 {
 		extra = fmt.Sprintf(`,
-		{"name": "changelog.json", "url": "%s/repos/DIYgod/pinky/releases/assets/3"}`, g.api.URL)
+		{"name": "changelog.json", "url": "%s/repos/OctaLight/pinky/releases/assets/3"}`, g.api.URL)
 	}
 	release := fmt.Sprintf(`{"tag_name": "v%s", "assets": [
-		{"name": "latest.json", "url": "%s/repos/DIYgod/pinky/releases/assets/1"},
-		{"name": "Pinky.zip", "url": "%s/repos/DIYgod/pinky/releases/assets/2"}%s]}`, g.version, g.api.URL, g.api.URL, extra)
+		{"name": "latest.json", "url": "%s/repos/OctaLight/pinky/releases/assets/1"},
+		{"name": "Pinky.zip", "url": "%s/repos/OctaLight/pinky/releases/assets/2"}%s]}`, g.version, g.api.URL, g.api.URL, extra)
 	switch r.URL.Path {
-	case "/repos/DIYgod/pinky/releases/latest", "/repos/DIYgod/pinky/releases/tags/v" + g.version:
+	case "/repos/OctaLight/pinky/releases/latest", "/repos/OctaLight/pinky/releases/tags/v" + g.version:
 		if r.Header.Get("Accept") != "application/vnd.github+json" {
 			g.t.Errorf("release asked with Accept %q", r.Header.Get("Accept"))
 		}
 		io.WriteString(w, release)
-	case "/repos/DIYgod/pinky/releases/assets/1", "/repos/DIYgod/pinky/releases/assets/2", "/repos/DIYgod/pinky/releases/assets/3":
+	case "/repos/OctaLight/pinky/releases/assets/1", "/repos/OctaLight/pinky/releases/assets/2", "/repos/OctaLight/pinky/releases/assets/3":
 		if r.Header.Get("Accept") != "application/octet-stream" {
 			// The API describes the asset in JSON instead of serving it.
 			io.WriteString(w, `{"name": "not the file"}`)
@@ -129,7 +129,7 @@ func (g *gitHub) updater(t *testing.T) *Updater {
 	dir := t.TempDir()
 	return &Updater{
 		Version:   "2026.1107.1",
-		Feed:      g.links.URL + "/DIYgod/pinky/releases/latest/download/latest.json",
+		Feed:      g.links.URL + "/OctaLight/pinky/releases/latest/download/latest.json",
 		API:       g.api.URL,
 		Location:  Location{Method: MethodDownload},
 		Cache:     filepath.Join(dir, "cache"),
@@ -172,13 +172,13 @@ func TestFeedAndPackageFallBackToAPI(t *testing.T) {
 	if r.Version != "2026.1107.2" {
 		t.Errorf("release %+v", r)
 	}
-	want := []string{"/repos/DIYgod/pinky/releases/latest", "/repos/DIYgod/pinky/releases/assets/1"}
+	want := []string{"/repos/OctaLight/pinky/releases/latest", "/repos/OctaLight/pinky/releases/assets/1"}
 	if c := g.calls(); fmt.Sprint(c) != fmt.Sprint(want) {
 		t.Errorf("the feed asked the API for %v, want %v", c, want)
 	}
 	// The feed came through the API, so the package needs one request.
 	g.prepare(t, u, r)
-	if c := g.calls(); fmt.Sprint(c) != "[/repos/DIYgod/pinky/releases/assets/2]" {
+	if c := g.calls(); fmt.Sprint(c) != "[/repos/OctaLight/pinky/releases/assets/2]" {
 		t.Errorf("the package asked the API for %v", c)
 	}
 }
@@ -192,7 +192,7 @@ func TestPackageFallsBackToAPI(t *testing.T) {
 	}
 	g.failLinks(http.StatusBadGateway)
 	g.prepare(t, u, r)
-	want := []string{"/repos/DIYgod/pinky/releases/tags/v2026.1107.2", "/repos/DIYgod/pinky/releases/assets/2"}
+	want := []string{"/repos/OctaLight/pinky/releases/tags/v2026.1107.2", "/repos/OctaLight/pinky/releases/assets/2"}
 	if c := g.calls(); fmt.Sprint(c) != fmt.Sprint(want) {
 		t.Errorf("the package asked the API for %v, want %v", c, want)
 	}
@@ -332,7 +332,7 @@ func TestPackageFallsBackAfterStall(t *testing.T) {
 		}
 	}))
 	defer stuck.Close()
-	r.Asset.URL = stuck.URL + "/DIYgod/pinky/releases/download/v2026.1107.2/Pinky.zip"
+	r.Asset.URL = stuck.URL + "/OctaLight/pinky/releases/download/v2026.1107.2/Pinky.zip"
 	g.prepare(t, u, r)
 	if c := g.calls(); len(c) != 2 {
 		t.Errorf("the API was asked for %v", c)
@@ -355,7 +355,7 @@ func TestChangelogFallsBackToAPI(t *testing.T) {
 	if err != nil || len(entries) != 2 {
 		t.Fatalf("Changelog = %+v, %v", entries, err)
 	}
-	if c := g.calls(); fmt.Sprint(c) != "[/repos/DIYgod/pinky/releases/assets/3]" {
+	if c := g.calls(); fmt.Sprint(c) != "[/repos/OctaLight/pinky/releases/assets/3]" {
 		t.Errorf("changelog asked the API for %v", c)
 	}
 
@@ -371,7 +371,7 @@ func TestChangelogFallsBackToAPI(t *testing.T) {
 	if err != nil || len(entries) != 2 {
 		t.Fatalf("Changelog = %+v, %v", entries, err)
 	}
-	want := []string{"/repos/DIYgod/pinky/releases/tags/v2026.1107.3", "/repos/DIYgod/pinky/releases/assets/3"}
+	want := []string{"/repos/OctaLight/pinky/releases/tags/v2026.1107.3", "/repos/OctaLight/pinky/releases/assets/3"}
 	if c := g.calls(); fmt.Sprint(c) != fmt.Sprint(want) {
 		t.Errorf("changelog asked the API for %v, want %v", c, want)
 	}
