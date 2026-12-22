@@ -53,7 +53,7 @@ Pinky’yi kurun, telefonunuzu bağlayın ve Pinky’yi ajanınıza ekleyin. Son
 
 Pinky’yi [son sürümden](https://github.com/OctaLight/pinky/releases/latest) edinin:
 
-- **Mac:** Apple silicon’lı (M1 ya da sonrası) bir Mac için `pinky-<version>-arm64.dmg`, Intel bir Mac için `pinky-<version>-amd64.dmg` dosyasını indirin. Açın ve Pinky’yi Applications klasörüne sürükleyin. [Homebrew](https://brew.sh) ile `brew install --cask diygod/tap/pinky` aynı işi yapar.
+- **Mac:** Apple silicon’lı (M1 ya da sonrası) bir Mac için `pinky-<version>-arm64.dmg`, Intel bir Mac için `pinky-<version>-amd64.dmg` dosyasını indirin. Açın ve Pinky’yi Applications klasörüne sürükleyin. [Homebrew](https://brew.sh) ile `brew install --cask octalight/tap/pinky` aynı işi yapar.
 - **Windows:** `pinky-setup-<version>-amd64.exe` dosyasını indirip çalıştırın. Pinky’yi yönetici hakları olmadan, hesabınız için kurar. Yükleyici henüz imzalı olmadığından SmartScreen, Windows’un bilgisayarınızı koruduğunu söyleyebilir: **More info**’yu, ardından **Run anyway**’i seçin (Türkçe Windows’ta **Ek bilgi** ve **Yine de çalıştır**). Pinky’yi kurmadan kullanmak için `pinky-<version>-windows-amd64.zip` dosyasını açın ve `Pinky.exe`’yi çalıştırın.
 - **Linux:** Debian ve Ubuntu’da `pinky_<version>_amd64.deb` dosyasını indirip `sudo apt install ./pinky_<version>_amd64.deb` ile kurun. Diğer sistemlerde `pinky-<version>-linux-amd64.tar.gz` arşivini kendine ait bir klasöre açın ve içindeki `pinky`’yi çalıştırın.
 

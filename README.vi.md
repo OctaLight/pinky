@@ -53,7 +53,7 @@ Cài Pinky, kết nối điện thoại và thêm Pinky vào agent của bạn. 
 
 Lấy Pinky từ [bản phát hành mới nhất](https://github.com/OctaLight/pinky/releases/latest):
 
-- **Mac:** tải `pinky-<version>-arm64.dmg` cho máy Mac dùng Apple silicon (M1 trở lên) hoặc `pinky-<version>-amd64.dmg` cho máy Mac Intel. Mở nó và kéo Pinky vào Applications. Với [Homebrew](https://brew.sh), `brew install --cask diygod/tap/pinky` cũng cho kết quả tương tự.
+- **Mac:** tải `pinky-<version>-arm64.dmg` cho máy Mac dùng Apple silicon (M1 trở lên) hoặc `pinky-<version>-amd64.dmg` cho máy Mac Intel. Mở nó và kéo Pinky vào Applications. Với [Homebrew](https://brew.sh), `brew install --cask octalight/tap/pinky` cũng cho kết quả tương tự.
 - **Windows:** tải `pinky-setup-<version>-amd64.exe` và chạy nó. Nó cài Pinky cho tài khoản của bạn, không cần quyền quản trị viên. Trình cài đặt chưa được ký, nên SmartScreen có thể nói rằng Windows đã bảo vệ PC của bạn: chọn **Thông tin thêm**, rồi **Vẫn chạy**. Để dùng Pinky mà không cài, giải nén `pinky-<version>-windows-amd64.zip` và mở `Pinky.exe`.
 - **Linux:** trên Debian và Ubuntu, tải `pinky_<version>_amd64.deb` và cài bằng `sudo apt install ./pinky_<version>_amd64.deb`. Trên các hệ thống khác, giải nén `pinky-<version>-linux-amd64.tar.gz` vào một thư mục riêng và chạy `pinky` trong đó.
 

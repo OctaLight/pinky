@@ -50,7 +50,7 @@ Pinky をインストールし、スマートフォンを接続し、エージ�
 
 [最新のリリース](https://github.com/OctaLight/pinky/releases/latest)から Pinky を入手します：
 
-- **Mac：** Apple silicon（M1 以降）の Mac なら `pinky-<version>-arm64.dmg` を、Intel の Mac なら `pinky-<version>-amd64.dmg` をダウンロードします。開いて Pinky を「アプリケーション」にドラッグします。[Homebrew](https://brew.sh) があれば、`brew install --cask diygod/tap/pinky` でも同じことができます。
+- **Mac：** Apple silicon（M1 以降）の Mac なら `pinky-<version>-arm64.dmg` を、Intel の Mac なら `pinky-<version>-amd64.dmg` をダウンロードします。開いて Pinky を「アプリケーション」にドラッグします。[Homebrew](https://brew.sh) があれば、`brew install --cask octalight/tap/pinky` でも同じことができます。
 - **Windows：** `pinky-setup-<version>-amd64.exe` をダウンロードして実行します。管理者権限なしに、あなたのアカウントに Pinky をインストールします。インストーラーはまだ署名されていないので、SmartScreen が「Windows によって PC が保護されました」と表示することがあります：**詳細情報**を選んでから、**実行**を選んでください。インストールせずに Pinky を使うには、`pinky-<version>-windows-amd64.zip` を展開して `Pinky.exe` を開きます。
 - **Linux：** Debian と Ubuntu では、`pinky_<version>_amd64.deb` をダウンロードし、`sudo apt install ./pinky_<version>_amd64.deb` でインストールします。それ以外のシステムでは、`pinky-<version>-linux-amd64.tar.gz` を専用のフォルダーに展開し、その中の `pinky` を実行します。
 

@@ -2,6 +2,10 @@
 
 What changed for people in each release of Pinky, newest first. A version is the release's date in Asia/Shanghai and that day's count: 2026.1107.2 is the second release of 7 November 2026. Notes wait under "Unreleased" until the next release takes them; see [docs/RELEASING.md](docs/RELEASING.md).
 
+## Unreleased
+
+- The Mac install instructions now use this fork's Homebrew tap (`brew install --cask octalight/tap/pinky`), and the example phone names in English no longer use the upstream author's name.
+
 ## 2026.1222.4 (2026-12-22)
 
 - This fork (OctaLight/pinky) no longer sends usage or crash reports anywhere by default, and its updates and download links point to this repository instead of the original one. See FORK.md.

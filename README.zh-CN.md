@@ -53,7 +53,7 @@ Pinky 让任何 Agent（Claude Code、Claude Desktop、Codex、Cursor，或者�
 
 从[最新发布](https://github.com/OctaLight/pinky/releases/latest)下载 Pinky：
 
-- **Mac**：Apple 芯片（M1 或更新）的 Mac 下载 `pinky-<version>-arm64.dmg`，Intel Mac 下载 `pinky-<version>-amd64.dmg`。打开后把 Pinky 拖进「应用程序」。用 [Homebrew](https://brew.sh) 的话，`brew install --cask diygod/tap/pinky` 也一样。
+- **Mac**：Apple 芯片（M1 或更新）的 Mac 下载 `pinky-<version>-arm64.dmg`，Intel Mac 下载 `pinky-<version>-amd64.dmg`。打开后把 Pinky 拖进「应用程序」。用 [Homebrew](https://brew.sh) 的话，`brew install --cask octalight/tap/pinky` 也一样。
 - **Windows**：下载 `pinky-setup-<version>-amd64.exe` 并运行。它会把 Pinky 装在你自己的账户下，不需要管理员权限。安装程序暂时还没有签名，所以 SmartScreen 可能会提示「Windows 已保护你的电脑」：点「更多信息」，再点「仍要运行」。不想安装的话，解压 `pinky-<version>-windows-amd64.zip`，打开里面的 `Pinky.exe` 就行。
 - **Linux**：Debian 和 Ubuntu 下载 `pinky_<version>_amd64.deb`，用 `sudo apt install ./pinky_<version>_amd64.deb` 安装。其他系统把 `pinky-<version>-linux-amd64.tar.gz` 解压到一个单独的文件夹，运行里面的 `pinky`。
 

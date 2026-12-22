@@ -784,7 +784,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -1096,7 +1096,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -1106,7 +1106,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -2394,7 +2394,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's Pixel"
+        "example": "Alex's Pixel"
       }
     }
   },
@@ -2408,7 +2408,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's Pixel"
+        "example": "Alex's Pixel"
       }
     }
   },
@@ -2418,7 +2418,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's Pixel"
+        "example": "Alex's Pixel"
       }
     }
   },
@@ -2432,7 +2432,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's Pixel"
+        "example": "Alex's Pixel"
       }
     }
   },
@@ -2442,7 +2442,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's Pixel"
+        "example": "Alex's Pixel"
       },
       "error": {
         "type": "String",
@@ -2456,7 +2456,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's Pixel"
+        "example": "Alex's Pixel"
       }
     }
   },
@@ -2466,7 +2466,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's Pixel"
+        "example": "Alex's Pixel"
       }
     }
   },
@@ -2716,7 +2716,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       },
       "when": {
         "type": "DateTime",
@@ -2730,7 +2730,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       },
       "when": {
         "type": "DateTime",
@@ -2756,7 +2756,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       },
       "when": {
         "type": "DateTime",
@@ -2770,7 +2770,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       },
       "when": {
         "type": "DateTime",
@@ -4432,7 +4432,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       },
       "error": {
         "type": "String",
@@ -4446,7 +4446,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -4460,7 +4460,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -4470,7 +4470,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -4484,7 +4484,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       },
       "error": {
         "type": "String",
@@ -4498,7 +4498,7 @@
     "placeholders": {
       "name": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -6934,7 +6934,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -6948,7 +6948,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -6958,7 +6958,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -6968,7 +6968,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -6978,7 +6978,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -6988,7 +6988,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -6998,7 +6998,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7008,7 +7008,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7018,7 +7018,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7044,7 +7044,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7058,7 +7058,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7090,7 +7090,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7108,7 +7108,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7122,7 +7122,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7186,7 +7186,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7196,7 +7196,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7210,7 +7210,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7220,7 +7220,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7230,7 +7230,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7270,7 +7270,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7280,7 +7280,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -7290,7 +7290,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -8462,7 +8462,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -8524,7 +8524,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -8538,7 +8538,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -8548,7 +8548,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPad"
+        "example": "Alex's iPad"
       }
     }
   },
@@ -8832,7 +8832,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },
@@ -8842,7 +8842,7 @@
     "placeholders": {
       "phone": {
         "type": "String",
-        "example": "DIYgod's iPhone"
+        "example": "Alex's iPhone"
       }
     }
   },

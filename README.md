@@ -53,7 +53,7 @@ Install Pinky, connect your phone and add Pinky to your agent. Then ask the agen
 
 Get Pinky from [the latest release](https://github.com/OctaLight/pinky/releases/latest):
 
-- **Mac:** download `pinky-<version>-arm64.dmg` for a Mac with Apple silicon (M1 or later) or `pinky-<version>-amd64.dmg` for an Intel Mac. Open it and drag Pinky to Applications. With [Homebrew](https://brew.sh), `brew install --cask diygod/tap/pinky` does the same.
+- **Mac:** download `pinky-<version>-arm64.dmg` for a Mac with Apple silicon (M1 or later) or `pinky-<version>-amd64.dmg` for an Intel Mac. Open it and drag Pinky to Applications. With [Homebrew](https://brew.sh), `brew install --cask octalight/tap/pinky` does the same.
 - **Windows:** download `pinky-setup-<version>-amd64.exe` and run it. It installs Pinky for your account, without administrator rights. The installer is not signed yet, so SmartScreen may say that Windows protected your PC: choose **More info**, then **Run anyway**. To use Pinky without installing it, unzip `pinky-<version>-windows-amd64.zip` and open `Pinky.exe`.
 - **Linux:** on Debian and Ubuntu, download `pinky_<version>_amd64.deb` and install it with `sudo apt install ./pinky_<version>_amd64.deb`. On other systems, unpack `pinky-<version>-linux-amd64.tar.gz` into a folder of its own and run `pinky` in it.
 
