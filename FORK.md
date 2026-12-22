@@ -51,3 +51,30 @@ upstream. The changes below are deliberate; they are not upstream bugs.
 - **The single large CHANGELOG** (`CHANGELOG.md` / `CHANGELOG.zh-CN.md`, one
   section per release) is kept as one file: `scripts/release notes` and the
   in-app "What's new" feed parse it by heading. Splitting it would break both.
+
+## Releases in this fork
+
+Releases are built by [.github/workflows/release.yml](.github/workflows/release.yml)
+and need secrets this fork sets itself:
+
+- **Android companion (set).** `COMPANION_KEYSTORE` and
+  `COMPANION_KEYSTORE_PASSWORD` hold a release key generated for this fork
+  (alias `pinky-companion`, RSA 4096, certificate SHA-256
+  `E7:75:F1:4D:5B:29:F6:E6:B2:E7:8B:F1:36:FF:F1:A0:A3:FA:C3:F4:D8:7A:C6:D0:A6:6B:7E:A7:10:3C:DE:B7`).
+  Keep a backup: every later APK must be signed with it to update this
+  fork's Pinky for Android in place. An APK signed with this key cannot
+  update the upstream app; Pinky replaces it, which clears the app's data
+  on the phone (docs/RELEASING.md).
+- **macOS (not set).** `MACOS_CERTIFICATE`, `MACOS_CERTIFICATE_PASSWORD`, a
+  notarization credential (`NOTARY_API_KEY`, `NOTARY_API_KEY_ID`,
+  `NOTARY_API_ISSUER`, or `APPLE_ID`, `APPLE_TEAM_ID`, `APPLE_APP_PASSWORD`)
+  and the repository variable `MACOS_SIGN_IDENTITY` are still needed. The
+  macOS job fails without them, so the workflow publishes nothing. They must
+  come with your own Apple Developer ID, and the Team ID in
+  `internal/update/install_darwin.go` and `RELEASE_SIGN` in the `Makefile`
+  have to change with it; macOS updates are only accepted from the team that
+  signed the installed app.
+
+Until those are set, releases here are source-only: no installers are
+attached, and desktop Pinky's update check (which reads
+`releases/latest/download/latest.json`) finds nothing to offer.
