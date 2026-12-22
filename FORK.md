@@ -75,6 +75,9 @@ and need secrets this fork sets itself:
   have to change with it; macOS updates are only accepted from the team that
   signed the installed app.
 
-Until those are set, releases here are source-only: no installers are
-attached, and desktop Pinky's update check (which reads
-`releases/latest/download/latest.json`) finds nothing to offer.
+Until those are set, the release workflow cannot publish: its publish job
+runs only after the macOS job passes, so a tag push builds and checks the
+Android, Windows and Linux packages but attaches nothing. The Android,
+Windows and Linux files of v2026.1222.4 were attached to that release by
+hand from its workflow run's artifacts, and its `latest.json` lists those
+three platforms; it has no macOS build.
